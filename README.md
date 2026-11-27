@@ -28,7 +28,7 @@
 
 ## ✨ 特性
 
-- 🎯 **阵型化学习**：8 种阵型（4-3-3/4-2-3-1/3-5-2等）匹配不同知识结构
+- 🎯 **阵型化学习**：9 种阵型（4-3-3/4-2-3-1/5-3-2等）匹配不同知识结构
 - 🧑‍🏫 **ELI5 内核**：零背景可懂，大白话+日常类比
 - 🎨 **可视化输出**：自动生成 SVG 阵型图（含教练/球员/替补/学习路径）
 - 📋 **结构化球员卡**：每个知识点 = 是什么/像什么/传给谁/为什么在这
@@ -49,6 +49,7 @@
 | 4-4-2 | 前后两大平行板块（理论 vs 实践） |
 | 4-5-1 | 机制/方法特别多，主结论只有一个 |
 | 4-1-4-1 | 单后腰护航一条线，四个并列过程 |
+| 5-3-2 | 基础概念偏多（五后卫兜底），机制居中，结论两条 |
 | 3-5-2 | 机制/过程密集，且结论有两个 |
 | 3-4-3 | 基础概念不多，但应用/案例非常多 |
 
@@ -121,7 +122,7 @@ pip install -e .
 knowpitch svg examples/machine_learning.json out.svg
 ```
 
-- `examples/` 提供 3 个可直接运行的示例：`machine_learning.json`、`inflation.json`、`react_hooks.json`。
+- `examples/` 提供 4 个可直接运行的示例：`machine_learning.json`、`inflation.json`、`react_hooks.json`、`mysql_index.json`（5-3-2 阵型）。
 - 输出为 UTF-8 SVG，不需要 LLM key；加 `--strict` 时，任何阵容警告都会让命令以退出码 3 结束。
 - 兼容原有调用：`python skills/knowpitch/scripts/formation_diagram.py team.json out.svg`。
 
@@ -312,8 +313,9 @@ PRs welcome！改进方向：
 - [x] v1.3.0：HF Space Demo + 多平台发布（skillhub / clawhub / skills.sh）
 - [x] v1.4.0：fail-loud 渲染契约（绝不静默丢球员）+ 17 单测 + CI
 - [x] v1.5.0：kps 自测题（10 题三层 L1/L2/L3 + 评分配阵型体检）
-- [ ] v1.6.0：收尾（英文版同步 v1.5、市场重发布）+ HF Demo 自定义主题输入
-- [ ] v1.7.0：闪卡/复习卡（学→考→练闭环）+ 5-3-2 阵型
+- [x] v1.6.0：收尾（英文版同步 v1.5、市场重发布）+ HF Demo 自定义主题输入
+- [x] v1.6.1：5-3-2 阵型（五后卫 + 三中场 + 双前锋）+ `examples/mysql_index.json`
+- [ ] v1.7.0：闪卡/复习卡（学→考→练闭环）
 - [ ] v1.8.0+：接入 LLM 评估发真实数据、多语言（日文）
 - [ ] v2.0「The Season」：训练营、学习档案、间隔重复（单独立项）
 

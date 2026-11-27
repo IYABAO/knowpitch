@@ -96,6 +96,7 @@ Knowledge structure shape?
 ├─ Theory vs practice two major blocks → 4-4-2
 ├─ One key mechanism underpinning → 4-1-4-1 (single defensive mid)
 ├─ Especially many mechanisms/methods → 4-5-1 or 3-5-2
+├─ Many foundational concepts, moderate mechanisms, two conclusions → 5-3-2 (five at the back + two strikers)
 └─ Especially many applications/cases → 3-4-3
 ```
 
@@ -226,7 +227,7 @@ User input format: `[trigger] [topic] [optional parameters]`
 ```json
 {
   "topic": "Topic name (string, required)",
-  "formation": "4-3-3 (string, required, options: 4-3-3/4-2-3-1/4-3-2-1/4-4-2/4-5-1/4-1-4-1/3-5-2/3-4-3)",
+  "formation": "4-3-3 (string, required, options: 4-3-3/4-2-3-1/4-3-2-1/4-4-2/4-5-1/4-1-4-1/5-3-2/3-5-2/3-4-3)",
   "coach": {
     "name": "Head coach name (string, required, = one-sentence core idea)",
     "desc": "One-sentence description (string, optional)"

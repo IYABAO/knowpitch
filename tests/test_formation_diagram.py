@@ -230,5 +230,90 @@ class TestN4BTeamFlow(unittest.TestCase):
         self.assertNotIn("arrow_pitch_main", svg)  # 主队无 flow
 
 
+def _load_module():
+    """按路径导入渲染脚本，用于读取 FORMATIONS 等纯数据结构。"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("formation_diagram_under_test", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class TestN5Formation532(unittest.TestCase):
+    """5-3-2 阵型：三中卫 + 两翼卫 + 三中场 + 双前锋。"""
+
+    TEAM = {
+        "topic": "MySQL 索引",
+        "formation": "5-3-2",
+        "coach": {"name": "用目录换速度", "desc": "索引就是给列建目录，查得快、写得慢"},
+        "players": [
+            {"pos": "GK", "name": "什么是索引", "desc": "给数据建目录"},
+            {"pos": "LB", "name": "B+树结构", "desc": "多叉矮胖的目录树"},
+            {"pos": "CB", "name": "聚簇索引", "desc": "数据本身就按主键排"},
+            {"pos": "CB", "name": "二级索引", "desc": "另建一份目录"},
+            {"pos": "CB", "name": "区分度", "desc": "一列取值越分散越值得建索引"},
+            {"pos": "RB", "name": "索引失效", "desc": "函数、隐式转换、前导模糊"},
+            {"pos": "CM", "name": "回表", "desc": "二级索引拿到主键再回聚簇取行"},
+            {"pos": "CDM", "name": "最左前缀", "desc": "联合索引按最左列开始匹配"},
+            {"pos": "CM", "name": "覆盖索引", "desc": "索引里就有全部所需列，免回表"},
+            {"pos": "CF", "name": "读变快", "desc": "范围扫描不再全表"},
+            {"pos": "CF", "name": "写变慢", "desc": "每次写入都要维护索引"},
+        ],
+        "bench": [
+            {"name": "前缀索引", "desc": "长字符串只索引前缀"},
+            {"name": "哈希索引", "desc": "等值快，范围废"},
+        ],
+        "flow": ["GK", "CB", "CDM", "CM", "CF"],
+    }
+
+    def test_532_registered_with_eleven_slots(self):
+        module = _load_module()
+        self.assertIn("5-3-2", module.FORMATIONS, "5-3-2 必须注册进 FORMATIONS")
+        slots = module.FORMATIONS["5-3-2"]
+        self.assertEqual(len(slots), 11, "足球阵型必须是 11 人")
+        positions = [pos for pos, _x, _y in slots]
+        self.assertEqual(positions.count("GK"), 1)
+        # 五后卫 = 三中卫 + 左右翼卫
+        self.assertEqual(positions.count("CB"), 3)
+        self.assertEqual(positions.count("LB") + positions.count("RB"), 2)
+        self.assertEqual(positions.count("CF"), 2)
+        self.assertEqual(sum(positions.count(p) for p in ("LB", "CB", "RB")), 5)
+        # 坐标必须在虚拟球场范围内，且不重叠
+        coords = [(x, y) for _pos, x, y in slots]
+        self.assertEqual(len(set(coords)), 11, "槽位坐标不得重叠")
+        for x, y in coords:
+            self.assertTrue(0 <= x <= 100 and 0 <= y <= 100, f"坐标越界: {(x, y)}")
+
+    def test_532_renders_clean_strict(self):
+        proc, svg = run_diagram(self.TEAM)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("⚠️", proc.stderr, f"5-3-2 标准阵容不应有警告：\n{proc.stderr}")
+        vis = _visible_text(svg)
+        for player in self.TEAM["players"]:
+            self.assertIn(player["name"], vis, f"球员 {player['name']} 被丢弃")
+        self.assertIn("5-3-2", vis)
+        strict_proc, _ = run_diagram(self.TEAM, strict=True)
+        self.assertEqual(strict_proc.returncode, 0, strict_proc.stderr)
+
+    def test_532_cb_overflow_goes_to_bench(self):
+        team = json.loads(json.dumps(self.TEAM, ensure_ascii=False))
+        team["players"][5] = {"pos": "CB", "name": "多出来的中卫", "desc": ""}
+        team["players"][4] = {"pos": "CB", "name": "第四中卫", "desc": ""}
+        proc, svg = run_diagram(team)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("只有 3 个槽", proc.stderr)
+        self.assertIn("第四中卫", _visible_text(svg), "超额中卫必须出现在替补席")
+
+    def test_532_official_example_exists(self):
+        example = EXAMPLES / "mysql_index.json"
+        self.assertTrue(example.is_file(), "5-3-2 官方示例 hf-space/examples/mysql_index.json 必须存在")
+        data = json.loads(example.read_text(encoding="utf-8"))
+        self.assertEqual(data["formation"], "5-3-2")
+        proc, svg = run_diagram(input_path=example)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("⚠️", proc.stderr)
+        self.assertIn("MySQL", _visible_text(svg))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
