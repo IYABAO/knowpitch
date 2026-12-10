@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from string import Template
 
 ROOT = Path(__file__).resolve().parent
 
@@ -211,12 +212,12 @@ def _team_section(team: dict, heading: str) -> str:
     """
 
 
-HTML_SHELL = """<!DOCTYPE html>
+HTML_SHELL = Template("""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITLE__</title>
+<title>$TITLE</title>
 <style>
 :root {
   --ink: #19352a;
@@ -418,21 +419,21 @@ footer {
 <main class="page">
   <header class="hero">
     <p class="eyebrow">KNOWPITCH · 阵型学习法</p>
-    <h1>__TITLE__</h1>
+    <h1>$TITLE</h1>
     <p class="lede">把知识拆成一支球队：先看阵型，再按位置读知识点，最后沿学习路径从后场推进到结论。</p>
   </header>
 
   <figure class="diagram">
-    __SVG__
+    $SVG
   </figure>
 
-  __SECTIONS__
+  $SECTIONS
 
   <footer>由 KnowPitch 生成 · Put your knowledge on the pitch.</footer>
 </main>
 </body>
 </html>
-"""
+""")
 
 
 def _build_html(team: dict, svg: str, custom_title=None) -> str:
@@ -443,11 +444,10 @@ def _build_html(team: dict, svg: str, custom_title=None) -> str:
     b_team = team.get("b_team")
     if isinstance(b_team, dict):
         sections.append(_team_section(b_team, "B 队 · 首发阵容"))
-    return (
-        HTML_SHELL
-        .replace("__SECTIONS__", "\n".join(sections))
-        .replace("__SVG__", svg)
-        .replace("__TITLE__", html.escape(title, quote=True))
+    return HTML_SHELL.substitute(
+        TITLE=html.escape(title, quote=True),
+        SVG=svg,
+        SECTIONS="\n".join(sections),
     )
 
 
