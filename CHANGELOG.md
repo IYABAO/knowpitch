@@ -8,6 +8,7 @@
 ## [Unreleased]
 
 ### 新增
+- 📄 **`knowpitch html` 单文件讲义**：把阵容 JSON 生成自包含 HTML（内联阵型图 + 主教练 + 首发名单 + 替补席 + 学习路径 + B 队区块），支持 `--title` 和 `--strict`；用户字段统一 HTML 转义，新增 7 个端到端测试。
 - ⚽ **5-3-2 阵型（v1.6.1）**：五后卫（三中卫 + 左右翼卫）+ 三中场 + 双前锋，适合「基础概念偏多、机制居中、结论两条」的知识体系；渲染器 `FORMATIONS`、位置别名与超员转替补校验全链路打通，HF Demo 阵型下拉同步可选。
 - 📄 **`examples/mysql_index.json`**：5-3-2 官方示例（MySQL 索引：五后卫=索引基础、三中场=回表/最左前缀/覆盖索引、双前锋=读变快/写变慢），`knowpitch svg examples/mysql_index.json out.svg` 一条命令可跑。
 

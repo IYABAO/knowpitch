@@ -31,6 +31,7 @@
 - 🎯 **阵型化学习**：9 种阵型（4-3-3/4-2-3-1/5-3-2等）匹配不同知识结构
 - 🧑‍🏫 **ELI5 内核**：零背景可懂，大白话+日常类比
 - 🎨 **可视化输出**：自动生成 SVG 阵型图（含教练/球员/替补/学习路径）
+- 📄 **HTML 讲义**：一条命令把阵容 JSON 变成可分享的单文件网页（阵型图 + 名单 + 路径）
 - 📋 **结构化球员卡**：每个知识点 = 是什么/像什么/传给谁/为什么在这
 - 👥 **受众适配**：`--age` / `--job` / `--grade` 参数，自动调整语言难度和类比方向
 - 🧪 **完整评估系统**：evals.json + LLM Judge + A/B 测试
@@ -126,9 +127,21 @@ knowpitch svg examples/machine_learning.json out.svg
 - 输出为 UTF-8 SVG，不需要 LLM key；加 `--strict` 时，任何阵容警告都会让命令以退出码 3 结束。
 - 兼容原有调用：`python skills/knowpitch/scripts/formation_diagram.py team.json out.svg`。
 
+### 方式 4：生成可分享的 HTML 讲义（老师/博主）
+
+```bash
+cd knowpitch
+pip install -e .
+knowpitch html examples/machine_learning.json handout.html
+```
+
+- 生成一个自包含 HTML 文件，浏览器直接打开：内联阵型图、主教练、首发名单、替补席、学习路径和 B 队区块。
+- 不需要联网、不需要 LLM key；`--title "自定义标题"` 可改讲义标题，`--strict` 遇到阵容警告时退出码为 3（HTML 仍会写出便于排查）。
+- 适合发给学生、贴进课程资料，或作为知识分享页的底稿。
+
 ### 前置要求
 
-- Python 3.8+（用于生成阵型图 SVG）
+- Python 3.8+（用于生成阵型图 SVG / HTML 讲义）
 - 支持 Skill 系统的 AI Agent（如 Claude、Doubao 等）
 
 ---
@@ -185,7 +198,7 @@ knowpitch svg examples/machine_learning.json out.svg
 |------|-----------|------|
 | **核心隐喻** | 足球阵型（空间化） | 5 岁小孩（语言简化） |
 | **输出结构** | 阵型图 + 球员卡 + 战术板 | 纯文本解释 |
-| **可视化** | ✅ SVG 阵型图 | ❌ 无 |
+| **可视化** | ✅ SVG 阵型图 / HTML 讲义 | ❌ 无 |
 | **知识关系** | ✅ 位置职能 + 学习路径 + 关键连线 | ❌ 无显式关系 |
 | **受众适配** | ✅ --age/--job/--grade | ✅ 内置 age 参数 |
 | **B 队扩展** | ✅ >20 知识点自动拆分 | ❌ 无 |

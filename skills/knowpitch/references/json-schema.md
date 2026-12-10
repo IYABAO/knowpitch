@@ -86,6 +86,15 @@ python3 scripts/formation_diagram.py team.json output.svg
 python3 scripts/formation_diagram.py team.json output.svg --strict
 ```
 
+如果要给老师/读者一份可直接打开的单文件讲义：
+
+```bash
+knowpitch html team.json handout.html
+knowpitch html team.json handout.html --title "自定义讲义标题" --strict
+```
+
+HTML 会内联同一份 SVG，并附上主教练、首发名单、替补席、学习路径和 B 队区块；用户输入统一 HTML 转义，不依赖外部 CSS/JS。
+
 | 退出码 | 含义 |
 |---|---|
 | 0 | 成功，SVG 已生成（stderr 可能仍有警告，交付前必须逐条处理） |
@@ -93,3 +102,5 @@ python3 scripts/formation_diagram.py team.json output.svg --strict
 | 3 | `--strict` 模式下存在任何警告（SVG 仍会生成，便于排查） |
 
 **交付前自检**：正式交付前用 `--strict` 再跑一次；退出码非 0 不得交付。出现告警时优先修 JSON（换阵型、把多余球员挪进 `bench`、修正 `flow`），而不是忽略告警。
+
+`knowpitch html` 沿用同一套退出码：0 成功、2 输入错误、3 strict 下存在警告（HTML 仍会写出）。
